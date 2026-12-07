@@ -8,6 +8,16 @@ The Web UI has no outward contract of its own: nothing depends on it, and it dep
 ## Unreleased
 
 
+## 0.4.0 — 2026-12-07
+
+Staves read by `musvit-e2e`, and the Moravian Library at the foot of the page. The readings offered by default are now `mzk-page` `3` and `mzk-staff` `2`, which transcribe each staff with `musvit-e2e` rather than `ayce-long`; and the Moravian Library's mark joins Charles University's at the left of the affiliations, with the groups and projects within them at the right. Still an `api` of 0.3.0 or newer; the default readings need pmcg-orchestrator 0.3.0, which is what announces `mzk-page` `3` and `mzk-staff` `2`, and a *Worker* for `musvit-e2e` to run them.
+
+
+### Changed
+
+- **Staves are read by `musvit-e2e`.** The readings offered by default are now `mzk-page` `3` for a whole page and `mzk-staff` `2` for a single staff, which transcribe each staff with `musvit-e2e` where `mzk-page` `2` and `mzk-staff` `1` used `ayce-long`. A page is still read as instruments, as in `mzk-page` `2`. The older versions are still there under *All pipelines* for anyone who wants them.
+
+
 ### Added
 
 - **The Moravian Library stands beside Charles University.** Its mark was missing from the foot of the landing page. It is there now, after the university's, and the two institutions behind the work sit at the left of the row with the groups and projects within them — ÚFAL, the Prague Music Computing Group, OmniOMR and LINDAT — pushed to the right.
