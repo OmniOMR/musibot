@@ -25,13 +25,19 @@ export interface PipelineRef {
 /**
  * A whole page: find every staff, then transcribe each one.
  *
- * Version 2 reads the page as instruments — a part per instrument, grand
- * staves joined — where version 1 reads it as a single one. Both stay
- * published, so pinning version 1 by hand through "All pipelines" still works.
+ * Version 3 reads the page as instruments — a part per instrument, grand
+ * staves joined — as version 2 does, but transcribes each staff with
+ * `musvit-e2e` rather than `ayce-long`. Version 1 reads the page as a single
+ * part. All three stay published, so pinning an older one by hand through
+ * "All pipelines" still works.
  */
 export const PAGE_PIPELINE: PipelineRef = { name: "mzk-page", version: "3" };
 
-/** One image that is already a single cropped staff. */
+/**
+ * One image that is already a single cropped staff.
+ *
+ * Version 2 transcribes it with `musvit-e2e`, where version 1 used `ayce-long`.
+ */
 export const STAFF_PIPELINE: PipelineRef = { name: "mzk-staff", version: "2" };
 
 /** MZK is the Moravian Library — Moravská zemská knihovna — whose work these are for. */
