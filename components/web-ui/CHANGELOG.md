@@ -8,6 +8,11 @@ The Web UI has no outward contract of its own: nothing depends on it, and it dep
 ## Unreleased
 
 
+### Added
+
+- **The Moravian Library stands beside Charles University.** Its mark was missing from the foot of the landing page. It is there now, after the university's, and the two institutions behind the work sit at the left of the row with the groups and projects within them — ÚFAL, the Prague Music Computing Group, OmniOMR and LINDAT — pushed to the right.
+
+
 ## 0.3.0 — 2026-10-05
 
 A page read as instruments, and a layout that can be looked at a class at a time. The whole-page reading offered by default is now `mzk-page` `2`, which gives each instrument a part of its own; a `layout.json` lists its classes beside the canvas, each with a count, an eye and a solo; the reading card keeps its buttons in reach however long it gets; and the five affiliations stand at the foot of the landing page as their marks. A PDF can now be uploaded through the gateway, which was an nginx fix rather than an app one, so a deployment re-renders its nginx config. Still an `api` of 0.3.0 or newer; the default page reading needs pmcg-orchestrator 0.2.0, which is what announces `mzk-page` `2`.

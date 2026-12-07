@@ -5,6 +5,7 @@ import Typography from "@mui/material/Typography";
 import ContentWidth from "./ContentWidth";
 import cuni from "./logos/cuni.svg";
 import lindat from "./logos/lindat.svg";
+import mzk from "./logos/mzk.svg";
 import omniomr from "./logos/omniomr.svg";
 import pmcg from "./logos/pmcg.svg";
 import ufal from "./logos/ufal.svg";
@@ -13,8 +14,8 @@ import { paper } from "../theme";
 /**
  * Who made this and who paid for it.
  *
- * The five marks are drawn in the page's own warm grey rather than in their
- * colours: five institutional palettes side by side would be the loudest thing
+ * The six marks are drawn in the page's own warm grey rather than in their
+ * colours: six institutional palettes side by side would be the loudest thing
  * on the page, beneath a design that keeps saturated colour for the one thing a
  * visitor is meant to do. So each file is used only for its shape — a CSS mask,
  * filled with `paper.500` — and its colour, whatever it is, never shows. A mark
@@ -24,9 +25,20 @@ import { paper } from "../theme";
  * as wide as Prague Music Computing Group's looks far heavier at a given height
  * than a compact two-line one, and the university's file carries a margin of
  * its own around the crest.
+ *
+ * The marks fall into two groups: the two institutions behind the work, which
+ * sit at the left, and the groups and projects within them, at the right.
+ */
+const INSTITUTIONS: { name: string; logo: string; height: number }[] = [
+  { name: "Charles University", logo: cuni, height: 102 },
+  { name: "Moravian Library", logo: mzk, height: 48 },
+];
+
+/**
+ * The groups, projects and infrastructure within or around the institutions,
+ * pushed to the right-hand end of the row.
  */
 const AFFILIATIONS: { name: string; logo: string; height: number }[] = [
-  { name: "Charles University", logo: cuni, height: 102 },
   { name: "Institute of Formal and Applied Linguistics", logo: ufal, height: 63 },
   { name: "Prague Music Computing Group", logo: pmcg, height: 48 },
   { name: "OmniOMR", logo: omniomr, height: 63 },
@@ -82,6 +94,10 @@ export default function SiteFooter() {
             useFlexGap
             sx={{ flexWrap: "wrap", alignItems: "center", columnGap: 4.5, rowGap: 2 }}
           >
+            {INSTITUTIONS.map((institution) => (
+              <Logo key={institution.name} {...institution} />
+            ))}
+            <Box sx={{ flexGrow: 1 }} />
             {AFFILIATIONS.map((affiliation) => (
               <Logo key={affiliation.name} {...affiliation} />
             ))}
