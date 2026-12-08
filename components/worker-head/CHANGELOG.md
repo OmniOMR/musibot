@@ -8,6 +8,11 @@ Versions are semver on the **IPC contract** between the worker head and a *Model
 ## Unreleased
 
 
+### Fixed
+
+- **A dropped RabbitMQ connection no longer stops the *Worker*.** When aiormq closes a connection — here because it judged it stuck after three minutes without a frame — it fails a publish still waiting on it with `asyncio.CancelledError`. The heartbeat took that for a request to stop: it said a goodbye that could not be sent, shut the *Model* down and exited with status 0, which `Restart=on-failure` does not restart, so the *Worker* stayed gone instead of waiting for aio-pika to reconnect. A publish caught that way now fails with `PublishInterrupted`, an ordinary error, so the heartbeat tries again on its next beat and a log line or file notice lost to it no longer keeps an execution from reporting its result. Nothing in the IPC contract changes.
+
+
 ## 0.3.0 — 2026-08-14
 
 What a *Model* prints and what it writes now reach the *User* as they happen. And a page's local mirror is no longer shared between concurrent executions, which is what the first real *Pipeline* needed and did not get.

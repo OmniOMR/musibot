@@ -8,6 +8,11 @@ Versions are semver on the **interface a *Pipeline* is written against**: the `P
 ## Unreleased
 
 
+### Fixed
+
+- **A dropped RabbitMQ connection no longer stops the *Orchestrator*.** When aiormq closes a connection it fails a publish still waiting on it with `asyncio.CancelledError`, which the heartbeat took for a request to stop: the process exited with status 0, which `Restart=on-failure` does not restart, and the loop delivering what *Pipelines* say could die of the same error. A publish caught that way now fails with `PublishInterrupted`, an ordinary error, so both carry on while aio-pika reconnects.
+
+
 ## 0.1.0 — 2026-08-14
 
 First implementation. Everything below is new.

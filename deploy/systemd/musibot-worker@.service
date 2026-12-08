@@ -60,7 +60,12 @@ Environment=MUSIBOT_PAGES_DIR=%S/musibot/%i/pages
 
 ExecStart=/opt/musibot/workers/%i/venv/bin/musibot-worker-head
 
-Restart=on-failure
+# Always, not on-failure: a head that stops for any reason other than systemctl
+# stop is broken, whatever its exit code says. Its shutdown path exits cleanly,
+# and once a dropped RabbitMQ connection was mistaken for a request to stop —
+# so a Worker exited 0 and on-failure left it down until someone noticed.
+# systemd never restarts a unit that it was itself asked to stop.
+Restart=always
 
 # Longer than the api service's, because a model that fails at startup —
 # missing weights, a CUDA library that is not there — fails only after it has

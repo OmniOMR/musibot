@@ -6,6 +6,7 @@ virtual environment, so it stays as small as it can be and depends only on
 `core`.
 """
 
+import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
@@ -41,6 +42,28 @@ WorkHandler = Callable[[WorkMessage], Awaitable[None]]
 DEFAULT_EXCHANGE = ""
 """The nameless exchange, which routes to the queue named by the routing key.
 How a result reaches the `reply_to` queue of whoever asked for the work."""
+
+
+class PublishInterrupted(ConnectionError):
+    """The connection to RabbitMQ closed while a publish was waiting on it.
+
+    aiormq fails a publish caught in a closing connection with the
+    `asyncio.CancelledError` its reader task ended with. That is not a
+    cancellation of whoever was publishing, yet it looks exactly like one, and a
+    loop that catches `Exception` to survive a broker going away lets it through
+    and dies. It killed a production *Worker* when the connection was dropped as
+    stuck: its heartbeat took the error for a request to stop, and the process
+    exited cleanly instead of waiting for aio-pika to reconnect.
+
+    So it is raised as this instead: a plain error, which any caller already
+    prepared for a broker that has gone away handles without knowing about it.
+    """
+
+
+def _being_cancelled() -> bool:
+    """Whether the running task has itself been asked to stop."""
+    task = asyncio.current_task()
+    return task is not None and task.cancelling() > 0
 
 
 class MessagePublisher(Protocol):
@@ -115,7 +138,14 @@ class Broker:
             if exchange == DEFAULT_EXCHANGE
             else self._exchanges[exchange]
         )
-        await target.publish(message, routing_key=routing_key)
+        try:
+            await target.publish(message, routing_key=routing_key)
+        except asyncio.CancelledError:
+            if _being_cancelled():
+                raise
+            raise PublishInterrupted(
+                f"The connection to RabbitMQ closed while publishing to {exchange!r}"
+            )
 
     async def consume_work(
         self,

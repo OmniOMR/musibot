@@ -51,7 +51,12 @@ EnvironmentFile=/etc/musibot/orchestrator-%i.env
 # environment file.
 ExecStart=/bin/sh -c 'exec ${MUSIBOT_ORCHESTRATOR_COMMAND}'
 
-Restart=on-failure
+# Always, not on-failure: a head that stops for any reason other than systemctl
+# stop is broken, whatever its exit code says. Its shutdown path exits cleanly,
+# and once a dropped RabbitMQ connection was mistaken for a request to stop —
+# so a Worker exited 0 and on-failure left it down until someone noticed.
+# systemd never restarts a unit that it was itself asked to stop.
+Restart=always
 RestartSec=5s
 
 # A stopped Orchestrator says goodbye to the registry, flushes what its running

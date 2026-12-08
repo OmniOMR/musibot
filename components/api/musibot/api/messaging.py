@@ -10,6 +10,7 @@ publishing and consuming both happen on that loop with no threads to coordinate,
 and aio-pika's robust connection handles reconnection underneath.
 """
 
+import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 from typing import Protocol
@@ -22,6 +23,28 @@ logger = logging.getLogger(__name__)
 
 # A handler is given a raw message body and does something useful with it.
 MessageHandler = Callable[[bytes], Awaitable[None]]
+
+
+class PublishInterrupted(ConnectionError):
+    """The connection to RabbitMQ closed while a publish was waiting on it.
+
+    aiormq fails a publish caught in a closing connection with the
+    `asyncio.CancelledError` its reader task ended with. That is not a
+    cancellation of whoever was publishing, yet it looks exactly like one, and a
+    loop that catches `Exception` to survive a broker going away lets it through
+    and dies. It killed a production *Worker* when the connection was dropped as
+    stuck: its heartbeat took the error for a request to stop, and the process
+    exited cleanly instead of waiting for aio-pika to reconnect.
+
+    So it is raised as this instead: a plain error, which any caller already
+    prepared for a broker that has gone away handles without knowing about it.
+    """
+
+
+def _being_cancelled() -> bool:
+    """Whether the running task has itself been asked to stop."""
+    task = asyncio.current_task()
+    return task is not None and task.cancelling() > 0
 
 
 class MessagePublisher(Protocol):
@@ -100,7 +123,14 @@ class Broker:
             reply_to=reply_to,
             correlation_id=correlation_id,
         )
-        await self._exchanges[exchange].publish(message, routing_key=routing_key)
+        try:
+            await self._exchanges[exchange].publish(message, routing_key=routing_key)
+        except asyncio.CancelledError:
+            if _being_cancelled():
+                raise
+            raise PublishInterrupted(
+                f"The connection to RabbitMQ closed while publishing to {exchange!r}"
+            )
 
     async def subscribe(
         self,

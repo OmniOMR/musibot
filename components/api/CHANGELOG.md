@@ -8,6 +8,11 @@ Versions are semver on the **HTTP API**, which is the outward contract for `pyth
 ## Unreleased
 
 
+### Fixed
+
+- **A publish caught by a closing RabbitMQ connection fails as an error.** aiormq fails it with `asyncio.CancelledError`, which got past every handler written for a broker that has gone away; it is now `PublishInterrupted`, an ordinary error, as in the *Worker Head* and the *Orchestrator Head*, whose processes this stopped outright.
+
+
 ## 0.3.0 — 2026-08-14
 
 Three streams replace polling — the log of a page being read, the *Files* its executions write, and every execution of yours that ends — and the service narrates what it is doing so that a silent *Model* is not a silent page. A development instance now needs no flags at all.
