@@ -8,6 +8,21 @@ Released as `pmcg-orchestrator/vX.Y.Z` git tags — see [Versioning and releases
 ## Unreleased
 
 
+## 0.3.1 — 2026-12-28
+
+Updated the `musvit-e2e` snapshot behind `mzk-page` `3` and `mzk-staff` `2` to `2026-12-06-191455-e300`. Still an *Orchestrator Head* of 0.1.0 or newer.
+
+
+### Changed
+
+- **`mzk-page` `3` and `mzk-staff` `2`** now dispatch staff transcription to `musvit-e2e` `2026-12-06-191455-e300` (previously `2026-11-12-130358-e219`).
+
+
+### Notes
+
+- **A deployment needs a *Worker* for `musvit-e2e` `2026-12-06-191455-e300`** for `mzk-page` `3` and `mzk-staff` `2` to produce results.
+
+
 ## 0.3.0 — 2026-11-19
 
 A third transcription *Model*. `mzk-page` `3` and `mzk-staff` `2` read staves with `musvit-e2e` instead of `ayce-long`, and are published beside `mzk-page` `1` and `2` and `mzk-staff` `1`, which are unchanged. Still an *Orchestrator Head* of 0.1.0 or newer.

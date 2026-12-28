@@ -50,7 +50,7 @@ def test_mzk_page_versions_one_and_two_run_ayce_long_and_three_runs_musvit_e2e()
     }
 
     ayce_long = NameAndVersion(name="ayce-long", version="2026-08-03-192253-final")
-    musvit_e2e = NameAndVersion(name="musvit-e2e", version="2026-11-12-130358-e219")
+    musvit_e2e = NameAndVersion(name="musvit-e2e", version="2026-12-06-191455-e300")
     assert staff_models == {"1": ayce_long, "2": ayce_long, "3": musvit_e2e}
 
 

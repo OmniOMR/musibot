@@ -16,7 +16,7 @@ The *Orchestrator* holding the *Pipelines* of the Prague Music Computing Group (
 | `pmcg-glue` `1` | a `layout.json` and staff transcriptions in, a page as one instrument out | `GluePipelineV1` | — |
 | `pmcg-glue` `2` | a `layout.json` and staff transcriptions in, a page as a part per instrument out | `GluePipelineV2` | — |
 
-The *Models* are pinned exactly: `dvorak-ola` `2.0-2025-03-09` finds the staves, and `ayce-long` `2026-08-03-192253-final`, a [Zeus](../../models/zeus/README.md) snapshot, transcribes them; `mzk-page` `3` and `mzk-staff` `2` transcribe with `musvit-e2e` `2026-11-12-130358-e219` instead, a Zeus+Musvit snapshot. The *Orchestrator* announces itself as `pmcg`.
+The *Models* are pinned exactly: `dvorak-ola` `2.0-2025-03-09` finds the staves, and `ayce-long` `2026-08-03-192253-final`, a [Zeus](../../models/zeus/README.md) snapshot, transcribes them; `mzk-page` `3` and `mzk-staff` `2` transcribe with `musvit-e2e` `2026-12-06-191455-e300` instead, a Zeus+Musvit snapshot. The *Orchestrator* announces itself as `pmcg`.
 
 `mzk-page` `1` and `mzk-staff` `1` are named in [the Web UI](../../web-ui/src/pipelines.ts), which offers them as its two defaults, so their names and versions are part of what this deployment promises rather than an internal detail. The `mzk-` *Pipelines* are named after the Moravian Library (MZK), whose work they were built for, while the implementations behind them are not particular to it: the same class can be published again around other *Models* — a commercial transcription model, say — under another name. `mzk-page` `3` is that class, `PageFromStaffPipelineV2`, published again around `musvit-e2e` under a version of its own.
 

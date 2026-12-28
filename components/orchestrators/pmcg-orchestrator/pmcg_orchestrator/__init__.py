@@ -37,7 +37,7 @@ DVORAK_OLA = NameAndVersion(name="dvorak-ola", version="2.0-2025-03-09")
 AYCE_LONG = NameAndVersion(name="ayce-long", version="2026-08-03-192253-final")
 """The Zeus snapshot that transcribes one staff."""
 
-MUSVIT_E2E = NameAndVersion(name="musvit-e2e", version="2026-11-12-130358-e219")
+MUSVIT_E2E = NameAndVersion(name="musvit-e2e", version="2026-12-06-191455-e300")
 """The Zeus+Musvit snapshot that transcribes one staff."""
 
 PIPELINE_REFERENCE_SEPARATOR = "@"
